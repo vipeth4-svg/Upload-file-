@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Matrix Calculator</title>
+<!-- Embedded Vector App Icon (Favicon & Home Screen Icon) matching the uploaded blue-and-yellow matrix logo -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='%230b57b7'/%3E%3Cpath d='M32 6h56a26 26 0 0 1 26 26v28c-28 12-68 12-108 0V32A26 26 0 0 1 32 6z' fill='%231668cc'/%3E%3Cpath d='M37 26H27v68h10M83 26h10v68H83' fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='square'/%3E%3Ccircle cx='42' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='42' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='42' cy='82' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='82' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='82' r='5.5' fill='%23ffeb14'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b57b7'/%3E%3Cpath d='M0 0h120v60c-32 14-88 14-120 0V0z' fill='%231668cc'/%3E%3Cpath d='M37 26H27v68h10M83 26h10v68H83' fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='square'/%3E%3Ccircle cx='42' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='38' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='42' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='60' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='42' cy='82' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='60' cy='82' r='5.5' fill='%23ffeb14'/%3E%3Ccircle cx='78' cy='82' r='5.5' fill='%23ffeb14'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#123c75">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3fa;
+    margin: 0;
+    padding: 15px;
+    color: #17345c;
+}
+
+.app-container {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+header {
+    background: #123c75;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(18, 60, 117, 0.18);
+}
+
+.app-logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+.header-text h2 {
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+}
+
+.header-text p {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(23, 52, 92, 0.06);
+}
+
+.card h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.card h3:first-child {
+    margin-top: 0;
+}
+
+select, button {
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    width: 100%;
+}
+
+select {
+    background: #ffffff;
+    color: #17345c;
+    border-color: #8da9ca;
+}
+
+button {
+    background: #1459a5;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: #0f4582;
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+.btn-secondary {
+    background: #1c6bc2;
+}
+
+input {
+    width: 54px;
+    padding: 9px 4px;
+    margin: 3px;
+    text-align: center;
+    border: 1px solid #8da9ca;
+    border-radius: 5px;
+    font-size: 15px;
+    color: #17345c;
+}
+
+input:focus {
+    outline: none;
+    border-color: #1459a5;
+    box-shadow: 0 0 0 2px rgba(20, 89, 165, 0.2);
+}
+
+.matrix {
+    margin: 10px 0;
+    overflow-x: auto;
+}
+
+.result {
+    background: #e4f5eb;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid #bfe3ce;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+td {
+    padding: 8px 12px;
+    border: 1px solid #8da9ca;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.65);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #4a668c;
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+<header>
+    <!-- Crisp SVG App Icon matching your uploaded blue rounded square with white brackets & 3x3 yellow dots -->
+    <svg class="app-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smart Matrix Calculator App Icon">
+        <rect x="4" y="4" width="112" height="112" rx="26" fill="#0b57b7"/>
+        <path d="M30 4h60a26 26 0 0 1 26 26v29c-29 12-71 12-112 0V30A26 26 0 0 1 30 4z" fill="#1668cc"/>
+        <path d="M37 25H26v70h11M83 25h11v70H83" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="square"/>
+        <circle cx="42" cy="38" r="5.5" fill="#ffeb14"/>
+        <circle cx="60" cy="38" r="5.5" fill="#ffeb14"/>
+        <circle cx="78" cy="38" r="5.5" fill="#ffeb14"/>
+        <circle cx="42" cy="60" r="5.5" fill="#ffeb14"/>
+        <circle cx="60" cy="60" r="5.5" fill="#ffeb14"/>
+        <circle cx="78" cy="60" r="5.5" fill="#ffeb14"/>
+        <circle cx="42" cy="82" r="5.5" fill="#ffeb14"/>
+        <circle cx="60" cy="82" r="5.5" fill="#ffeb14"/>
+        <circle cx="78" cy="82" r="5.5" fill="#ffeb14"/>
+    </svg>
+    <div class="header-text">
+        <h2>SMART MATRIX CALCULATOR</h2>
+        <p>Advanced Mathematical Learning System</p>
+    </div>
+</header>
+
+<div class="card">
+<h3>Matrix Size</h3>
+<select id="size" onchange="createInputs()">
+<option value="2">2 × 2</option>
+<option value="3" selected>3 × 3</option>
+<option value="4">4 × 4</option>
+</select>
+
+<h3>Matrix A</h3>
+<div id="matrixA" class="matrix"></div>
+
+<h3>Matrix B</h3>
+<div id="matrixB" class="matrix"></div>
+
+<h3>Select Operation</h3>
+<select id="operation">
+<option value="add">Addition</option>
+<option value="subtract">Subtraction</option>
+<option value="multiply">Multiplication</option>
+<option value="transpose">Transpose A</option>
+<option value="determinant">Determinant A</option>
+<option value="inverse">Inverse A</option>
+<option value="rank">Rank A</option>
+<option value="identity">Identity Matrix</option>
+</select>
+
+<button onclick="calculate()">CALCULATE</button>
+<button class="btn-secondary" onclick="createInputs()">RESET MATRICES</button>
+</div>
+
+<div class="card">
+<h3>Calculation Result</h3>
+<div id="result" class="result">
+Your answer will appear here.
+</div>
+</div>
+
+<div class="card">
+<h3>Step-by-Step Explanation</h3>
+<div id="steps">Select an operation to begin.</div>
+</div>
+
+<footer>
+Smart Matrix Calculator | 2026
+</footer>
+</div>
+
+<script>
+// Generate input boxes for Matrix A and Matrix B initialized as identity matrices
+function createInputs() {
+    let n = Number(document.getElementById("size").value);
+
+    ["A","B"].forEach(name => {
+        let html = "";
+
+        for(let i=0;i<n;i++) {
+            for(let j=0;j<n;j++) {
+                html += `<input type="number" step="any" id="${name}${i}${j}" value="${i===j?1:0}">`;
+            }
+            html += "<br>";
+        }
+
+        document.getElementById("matrix"+name).innerHTML = html;
+    });
+
+    document.getElementById("result").innerHTML =
+        "Enter your matrix values and calculate.";
+
+    document.getElementById("steps").innerHTML = "Select an operation to begin.";
+}
+
+// Retrieve matrix values from input fields as a 2D array
+function getMatrix(name,n) {
+    let A = [];
+
+    for(let i=0;i<n;i++) {
+        A[i] = [];
+
+        for(let j=0;j<n;j++) {
+            A[i][j] = Number(
+                document.getElementById(name+i+j).value
+            ) || 0;
+        }
+    }
+
+    return A;
+}
+
+// Render a 2D matrix array as an HTML table
+function showMatrix(A) {
+    let html = "<table>";
+
+    A.forEach(row => {
+        html += "<tr>";
+
+        row.forEach(value => {
+            html += "<td>" + Number(value.toFixed(4)) + "</td>";
+        });
+
+        html += "</tr>";
+    });
+
+    return html + "</table>";
+}
+
+// Recursively calculate the determinant of a square matrix
+function determinant(A) {
+    let n = A.length;
+
+    if(n === 1) return A[0][0];
+
+    if(n === 2) {
+        return A[0][0]*A[1][1] -
+               A[0][1]*A[1][0];
+    }
+
+    let det = 0;
+
+    for(let j=0;j<n;j++) {
+        let minor = A.slice(1).map(row =>
+            row.filter((value,k) => k !== j)
+        );
+
+        det += Math.pow(-1,j) *
+               A[0][j] * determinant(minor);
+    }
+
+    return det;
+}
+
+// Transpose matrix A by swapping rows and columns
+function transpose(A) {
+    return A[0].map((_,j) =>
+        A.map(row => row[j])
+    );
+}
+
+// Compute the inverse of matrix A using Gauss-Jordan elimination
+function inverse(A) {
+    let n = A.length;
+
+    let M = A.map((row,i) =>
+        [...row,...row.map((_,j) => i===j?1:0)]
+    );
+
+    for(let i=0;i<n;i++) {
+        let pivot = i;
+
+        for(let k=i+1;k<n;k++) {
+            if(Math.abs(M[k][i]) > Math.abs(M[pivot][i]))
+                pivot = k;
+        }
+
+        if(Math.abs(M[pivot][i]) < 1e-10)
+            return null;
+
+        [M[i],M[pivot]] = [M[pivot],M[i]];
+
+        let divisor = M[i][i];
+
+        M[i] = M[i].map(x => x/divisor);
+
+        for(let k=0;k<n;k++) {
+            if(k!==i) {
+                let factor = M[k][i];
+
+                M[k] = M[k].map((x,j) =>
+                    x-factor*M[i][j]
+                );
+            }
+        }
+    }
+
+    return M.map(row => row.slice(n));
+}
+
+// Compute the rank of matrix A using row echelon reduction
+function matrixRank(A) {
+    let M = A.map(row => [...row]);
+    let rows = M.length;
+    let cols = M[0].length;
+    let rank = 0;
+
+    for(let col=0;col<cols && rank<rows;col++) {
+        let pivot = rank;
+
+        for(let i=rank+1;i<rows;i++) {
+            if(Math.abs(M[i][col]) >
+               Math.abs(M[pivot][col]))
+                pivot = i;
+        }
+
+        if(Math.abs(M[pivot][col]) < 1e-10)
+            continue;
+
+        [M[rank],M[pivot]] = [M[pivot],M[rank]];
+
+        let divisor = M[rank][col];
+
+        for(let j=col;j<cols;j++)
+            M[rank][j] /= divisor;
+
+        for(let i=0;i<rows;i++) {
+            if(i!==rank) {
+                let factor = M[i][col];
+
+                for(let j=col;j<cols;j++)
+                    M[i][j] -= factor*M[rank][j];
+            }
+        }
+
+        rank++;
+    }
+
+    return rank;
+}
+
+// Execute selected matrix operation and render result and explanation
+function calculate() {
+    let n = Number(document.getElementById("size").value);
+    let A = getMatrix("A",n);
+    let B = getMatrix("B",n);
+
+    let op = document.getElementById("operation").value;
+    let result;
+    let explanation = "";
+
+    if(op==="add" || op==="subtract") {
+        let sign = op==="add" ? 1 : -1;
+
+        result = A.map((row,i) =>
+            row.map((x,j) => x+sign*B[i][j])
+        );
+
+        explanation = "Add or subtract corresponding matrix elements.";
+    }
+
+    else if(op==="multiply") {
+        result = A.map((row,i) =>
+            row.map((_,j) =>
+                A[i].reduce((sum,x,k) =>
+                    sum+x*B[k][j],0
+                )
+            )
+        );
+
+        explanation = "Multiply corresponding row and column values, then add them.";
+    }
+
+    else if(op==="transpose") {
+        result = transpose(A);
+        explanation = "Change rows into columns and columns into rows.";
+    }
+
+    else if(op==="determinant") {
+        result = determinant(A);
+        explanation = "Calculate the determinant using expansion along the first row.";
+    }
+
+    else if(op==="inverse") {
+        result = inverse(A);
+
+        explanation = result === null
+            ? "The determinant is zero. The inverse does not exist."
+            : "Use Gauss-Jordan elimination on [A | I] to obtain A inverse.";
+    }
+
+    else if(op==="rank") {
+        result = matrixRank(A);
+        explanation = "Reduce the matrix to row echelon form and count the non-zero rows.";
+    }
+
+    else if(op==="identity") {
+        result = A.map((row,i) =>
+            row.map((_,j) => i===j?1:0)
+        );
+
+        explanation = "An identity matrix has 1 on the main diagonal and 0 elsewhere.";
+    }
+
+    document.getElementById("result").innerHTML =
+        typeof result === "number"
+        ? "<h2 style='margin:0; text-align:center;'>Answer: "+Number(result.toFixed(6))+"</h2>"
+        : result === null
+        ? "<h3 style='margin:0; text-align:center;'>Inverse does not exist.</h3>"
+        : showMatrix(result);
+
+    document.getElementById("steps").innerHTML =
+        "<b>Explanation:</b><p>"+explanation+"</p>";
+}
+
+createInputs();
+</script>
+</body>
+</html>
